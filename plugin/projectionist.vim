@@ -130,6 +130,17 @@ function! s:Detect(...) abort
   endif
 endfunction
 
+" Neovim 0.10+ does not expand s: or <SID> in autocmd command strings at
+" registration time, so autocmds cannot call s:Detect directly. This global
+" wrapper allows vimrc to re-register the autocmds using a callable name.
+function! ProjectionistDetect_(...)
+  if a:0
+    return s:Detect(a:1)
+  else
+    return s:Detect()
+  endif
+endfunction
+
 if !exists('g:did_load_ftplugin')
   filetype plugin on
 endif
